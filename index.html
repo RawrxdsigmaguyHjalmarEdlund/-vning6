@@ -69,8 +69,8 @@
 
         <div class="btn-grid">
             <button onclick="levelUp()">1. Gå upp i Level (+1 Level)</button>
-            <button onclick="buySword()">2. Köp Magiskt Svärd (-50 Guld)</button>
-            <button onclick="makeLegendary()">3. Bli Legend (Guldram)</button>
+            <button id="Sword" onclick="buySword()">2. Köp Magiskt Svärd (-50 Guld)</button>
+            <button id="legend" onclick="makeLegendary()">3. Bli Legend (Guldram)</button>
         </div>
     </div>
 
@@ -78,6 +78,8 @@
         // GLOBALA VARIABLER (Håller reda på spelarens värden i minnet)
         let level = 1;
         let guld = 100;
+        let boughtsword = false;
+        let boughtlegend = false;
 
         // -------------------------------------------------------------
         // UPPGIFT 1: Funktionen levelUp()
@@ -89,8 +91,10 @@
         function levelUp() {
             // Skriv din kod här:
             level = level + 1
+            guld = guld + 25
             document.getElementById('charLevel').textContent = level;
-            document.getElementById('statusMsg').textContent = "Grattis! Du gick upp i level!"
+            document.getElementById('statusMsg').textContent = "Grattis! Du gick upp i level och fick guld!!"
+            document.getElementById('charGold').textContent = guld
         }
 
         // -------------------------------------------------------------
@@ -103,10 +107,14 @@
         // -------------------------------------------------------------
         function buySword() {
             // Skriv din kod här:
-            guld = guld - 50;
-            document.getElementById('charGold').textContent = guld
-            document.getElementById('charGear').textContent = "Magiskt Svärd"
-            document.getElementById('statusMsg').textContent = "Du köpte ett Magiskt Svärd!"
+            if (!boughtsword) {
+                guld = guld - 50;
+                document.getElementById('charGold').textContent = guld
+                document.getElementById('charGear').textContent = "Magiskt Svärd"
+                document.getElementById('statusMsg').textContent = "Du köpte ett Magiskt Svärd!"
+                document.getElementById('Sword').textContent = "2. Magiskt Svärd (Köpt)"
+                boughtsword = true;
+            }
         }
 
         // -------------------------------------------------------------
@@ -122,9 +130,18 @@
         // -------------------------------------------------------------
         function makeLegendary() {
             // Skriv din kod här:
-            document.getElementById('charTitle').textContent = "Legendarisk Mästare"
-            document.getElementById('characterCard').classList.toggle('legendary')
-            document.getElementById('statusMsg').textContent = "Du har nått legendarisk status!"
+            if (!boughtlegend) {
+                guld = guld + 200
+                level = level * 2
+                document.getElementById('charTitle').textContent = "Legendarisk Mästare"
+                document.getElementById('characterCard').classList.toggle('legendary')
+                document.getElementById('statusMsg').textContent = "Du har nått legendarisk status, fått 200 guld och dubblat level!!!"
+                document.getElementById('charGold').textContent = guld
+                document.getElementById('charLevel').textContent = level;
+                document.getElementById('charTitle').style.color = "#f1c40f"
+                document.getElementById('legend').textContent = "Du är redan legend!"
+                boughtlegend = true;
+            }
         }
     </script>
 </body>
