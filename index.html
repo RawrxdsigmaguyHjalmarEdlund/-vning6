@@ -81,6 +81,7 @@
         let guld = 100;
         let boughtsword = false;
         let boughtlegend = false;
+        let harSvard = false;
 
         // -------------------------------------------------------------
         // UPPGIFT 1: Funktionen levelUp()
@@ -91,8 +92,13 @@
         // -------------------------------------------------------------
         function levelUp() {
             // Skriv din kod här:
+            if(harSvard === false){
+                guld = guld + 25
+            }
+            if(harSvard === true){
+                guld = guld + 50
+            }
             level = level + 1
-            guld = guld + 25
             document.getElementById('charLevel').textContent = level;
             document.getElementById('statusMsg').textContent = "Grattis! Du gick upp i level och fick guld!!"
             document.getElementById('charGold').textContent = guld
@@ -116,6 +122,7 @@
                     document.getElementById('statusMsg').textContent = "Du köpte ett Magiskt Svärd!"
                     document.getElementById('Sword').textContent = "2. Magiskt Svärd (Köpt)"
                     boughtsword = true;
+                    harSvard = true;
                 }
             }
         }
