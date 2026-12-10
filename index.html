@@ -71,6 +71,7 @@
             <button onclick="levelUp()">1. Gå upp i Level (+1 Level)</button>
             <button id="Sword" onclick="buySword()">2. Köp Magiskt Svärd (-50 Guld)</button>
             <button id="legend" onclick="makeLegendary()">3. Bli Legend (Guldram)</button>
+            <button id="bytnamn" onclick="changeName()">4. Byt namn på hjälten</button>
         </div>
     </div>
 
@@ -107,13 +108,15 @@
         // -------------------------------------------------------------
         function buySword() {
             // Skriv din kod här:
-            if (!boughtsword) {
-                guld = guld - 50;
-                document.getElementById('charGold').textContent = guld
-                document.getElementById('charGear').textContent = "Magiskt Svärd"
-                document.getElementById('statusMsg').textContent = "Du köpte ett Magiskt Svärd!"
-                document.getElementById('Sword').textContent = "2. Magiskt Svärd (Köpt)"
-                boughtsword = true;
+            if (guld >= 50){   
+                if (!boughtsword) {
+                    guld = guld - 50;
+                    document.getElementById('charGold').textContent = guld
+                    document.getElementById('charGear').textContent = "Magiskt Svärd"
+                    document.getElementById('statusMsg').textContent = "Du köpte ett Magiskt Svärd!"
+                    document.getElementById('Sword').textContent = "2. Magiskt Svärd (Köpt)"
+                    boughtsword = true;
+                }
             }
         }
 
@@ -130,18 +133,25 @@
         // -------------------------------------------------------------
         function makeLegendary() {
             // Skriv din kod här:
-            if (!boughtlegend) {
-                guld = guld + 200
-                level = level * 2
-                document.getElementById('charTitle').textContent = "Legendarisk Mästare"
-                document.getElementById('characterCard').classList.toggle('legendary')
-                document.getElementById('statusMsg').textContent = "Du har nått legendarisk status, fått 200 guld och dubblat level!!!"
-                document.getElementById('charGold').textContent = guld
-                document.getElementById('charLevel').textContent = level;
-                document.getElementById('charTitle').style.color = "#f1c40f"
-                document.getElementById('legend').textContent = "Du är redan legend!"
-                boughtlegend = true;
+            if (level >= 10 && guld >= 300){
+                if (!boughtlegend) {
+                    guld = guld + 200
+                    level = level * 2
+                    document.getElementById('charTitle').textContent = "Legendarisk Mästare"
+                    document.getElementById('characterCard').classList.toggle('legendary')
+                    document.getElementById('statusMsg').textContent = "Du har nått legendarisk status, fått 200 guld och dubblat level!!!"
+                    document.getElementById('charGold').textContent = guld
+                    document.getElementById('charLevel').textContent = level;
+                    document.getElementById('charTitle').style.color = "#f1c40f"
+                    document.getElementById('legend').textContent = "Du är redan legend!"
+                    boughtlegend = true;
+                }
             }
+        }
+        
+        function changeName() {
+            document.getElementById('gameTitle').textContent = prompt("Vad ska din hjälte heta?")
+            document.getElementById('statusMsg').textContent = "Hjälten har nu ett namn!!"
         }
     </script>
 </body>
