@@ -95,7 +95,7 @@
             document.getElementById('Sword').disabled = boughtsword || guld < 50;
             document.getElementById('legend').disabled = boughtlegend || level < 10 || guld < 300;
             document.getElementById('drake').disabled = drakebesgrad || level < 8 || !harSvard;
-            document.get
+            document.getElementById('Kista').disabled = (guld < 40)
         }
 
         updateButtons();
@@ -191,6 +191,21 @@
         function changeName() {
             document.getElementById('gameTitle').textContent = prompt("Vad ska din hjälte heta?")
             document.getElementById('statusMsg').textContent = "Hjälten har nu ett namn!!"
+        }
+        function Openchest() {
+            if (guld >= 40) {
+                if (Math.random() > 0.5) {
+                    guld = guld / 2;
+                    document.getElementById('charGold').textContent = guld;
+                    document.getElementById('statusMsg').textContent = "Du blev attackerad av en mimic";
+                    updateButtons();
+                } else {
+                    guld = guld + 150;
+                    document.getElementById('charGold').textContent = guld;
+                    document.getElementById('statusMsg').textContent = "Du fick 150 guld från kistan";
+                    updateButtons();
+                }
+            }
         }
 
     </script>
