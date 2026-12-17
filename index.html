@@ -42,8 +42,13 @@
             color: white; 
             font-weight: bold; 
             cursor: pointer; 
+        }   
+        button:hover:not(:disabled) { background: #ff6b81; }
+
+        button:disabled {
+            background: #707070;
+            color: #cccccc;
         }
-        button:hover { background: #ff6b81; }
 
         /* CSS-klass som ska aktiveras via JS i Uppgift 3 */
         .legendary { 
@@ -61,7 +66,7 @@
 
         <div class="stat-box">
             <p>Level: <strong id="charLevel">1</strong></p>
-            <p>Guld: <strong id="charGold">100</strong> mynt</p>
+            <p>Guld: <strong id="charGold">0</strong> mynt</p>
             <p>Utrustning: <strong id="charGear">Träsvärd</strong></p>
         </div>
 
@@ -72,16 +77,30 @@
             <button id="Sword" onclick="buySword()">2. Köp Magiskt Svärd (-50 Guld)</button>
             <button id="legend" onclick="makeLegendary()">3. Bli Legend (Guldram)</button>
             <button id="bytnamn" onclick="changeName()">4. Byt namn på hjälten</button>
+            <button id="drake" onclick="fightdragon()">5. Slås mot draken</button>
+            <button id="Kista" onclick="Openchest()">6. Öpna kista</button>
         </div>
     </div>
 
     <script>
         // GLOBALA VARIABLER (Håller reda på spelarens värden i minnet)
         let level = 1;
-        let guld = 100;
+        let guld = 0;
         let boughtsword = false;
         let boughtlegend = false;
         let harSvard = false;
+        let drakebesgrad = false;
+
+        function updateButtons() {
+            document.getElementById('Sword').disabled = boughtsword || guld < 50;
+            document.getElementById('legend').disabled = boughtlegend || level < 10 || guld < 300;
+            document.getElementById('drake').disabled = drakebesgrad || level < 8 || !harSvard;
+            document.get
+        }
+
+        updateButtons();
+  
+       
 
         // -------------------------------------------------------------
         // UPPGIFT 1: Funktionen levelUp()
@@ -99,6 +118,7 @@
                 guld = guld + 50
             }
             level = level + 1
+            updateButtons();
             document.getElementById('charLevel').textContent = level;
             document.getElementById('statusMsg').textContent = "Grattis! Du gick upp i level och fick guld!!"
             document.getElementById('charGold').textContent = guld
@@ -123,6 +143,7 @@
                     document.getElementById('Sword').textContent = "2. Magiskt Svärd (Köpt)"
                     boughtsword = true;
                     harSvard = true;
+                    updateButtons();
                 }
             }
         }
@@ -144,22 +165,34 @@
                 if (!boughtlegend) {
                     guld = guld + 200
                     level = level * 2
+                    boughtlegend = true;
+                    updateButtons();
                     document.getElementById('charTitle').textContent = "Legendarisk Mästare"
-                    document.getElementById('characterCard').classList.toggle('legendary')
+                    document.getElementById('characterCard').classList.add('legendary')
                     document.getElementById('statusMsg').textContent = "Du har nått legendarisk status, fått 200 guld och dubblat level!!!"
                     document.getElementById('charGold').textContent = guld
                     document.getElementById('charLevel').textContent = level;
                     document.getElementById('charTitle').style.color = "#f1c40f"
                     document.getElementById('legend').textContent = "Du är redan legend!"
-                    boughtlegend = true;
                 }
             }
         }
         
+        function fightdragon() {
+            if (level >= 8 && harSvard && !drakebesgrad){
+                guld = guld + 500
+                drakebesgrad = true
+                updateButtons();
+                document.getElementById('charGold').textContent = guld
+                document.getElementById('drake').textContent = "Du har slaktat draken!!"
+                document.getElementById('statusMsg').textContent = "Du fick 500 guld!!!!!!"
+            }
+        }
         function changeName() {
             document.getElementById('gameTitle').textContent = prompt("Vad ska din hjälte heta?")
             document.getElementById('statusMsg').textContent = "Hjälten har nu ett namn!!"
         }
+
     </script>
 </body>
 </html>
